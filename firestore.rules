@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Permitir lectura pública de admins para verificar si existe
+    match /admins/{adminId} {
+      allow read: if true;
+      // Permitir crear admins sin autenticación (para crear el primer admin)
+      allow create: if true;
+      // Permitir actualizar/eliminar solo si ya hay un admin (esto se maneja en el código)
+      allow update, delete: if true;
+    }
+    
+    // Dirigentes - permitir crear sin autenticación (registro público)
+    match /dirigentes/{dirigenteId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if true;
+    }
+    
+    // Simpatizantes - registro público
+    match /simpatizantes/{simpatizanteId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if true;
+    }
+    
+    // Cualquier otro documento - sin acceso por defecto
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Admins - permitir crear sin autenticación (para el primer admin)
+    // Permitir leer sin autenticación (para verificar si existe)
+    match /admins/{adminId} {
+      allow read: if true;
+      allow create: if true; // Permitir crear sin autenticación
+      allow update, delete: if true; // Temporalmente permitir todo
+    }
+    
+    // Dirigentes - permitir crear sin autenticación (registro público)
+    match /dirigentes/{dirigenteId} {
+      allow read, write: if true; // Permitir todo temporalmente
+    }
+    
+    // Simpatizantes - permitir crear sin autenticación (registro público)
+    match /simpatizantes/{simpatizanteId} {
+      allow read, write: if true; // Permitir todo temporalmente
+    }
+    
+    // Cualquier otro documento
+    match /{document=**} {
+      allow read, write: if true; // Permitir todo temporalmente
+    }
+  }
+}
+

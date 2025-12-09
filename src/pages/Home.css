@@ -1,0 +1,15 @@
+.home-page {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Smooth scroll para anclas */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Asegurar que las secciones tengan el espaciado correcto */
+.home-page section {
+  scroll-margin-top: 100px;
+}
+
