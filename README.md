@@ -2,6 +2,11 @@
 
 Sistema web moderno para la gestión de simpatizantes y dirigentes del movimiento JRM-PRM en República Dominicana.
 
+## 🔗 Enlaces
+
+- **🌐 App en Vivo**: [https://jrmredux.web.app](https://jrmredux.web.app)
+- **📁 Repositorio**: [https://github.com/joelosiris11/jrm-prm-react](https://github.com/joelosiris11/jrm-prm-react)
+
 ## 🚀 Características Principales
 
 ### Para Administradores
